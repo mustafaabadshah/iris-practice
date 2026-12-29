@@ -1,0 +1,18 @@
+# Written by MercurivOps. The data itself stays on the owner's computer; data/data.csv.dvc names the exact version.
+stages:
+  train:
+    cmd: python train.py
+    deps:
+      - data/data.csv
+      - train.py
+    outs:
+      - model.json:
+          cache: false
+    metrics:
+      - metrics.json:
+          cache: false
+  test:
+    cmd: python -m pytest
+    deps:
+      - model.json
+      - model.py
