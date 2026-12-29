@@ -1,6 +1,6 @@
 # Iris flower service
 
-Names an Iris flower from four measurements.
+Names an Iris flower from four measurements. The web service runs on port 8080.
 
 ```bash
 pip install -r requirements.txt
