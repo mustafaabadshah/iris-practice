@@ -18,7 +18,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
         if url.path in ("/", "/health"):
-            self.reply(200, {"status": "ok"})
+            self.reply(200, {"status": "ok", "accuracy": round(accuracy, 4)})
         elif url.path == "/model":
             self.reply(200, {"name": "iris", "accuracy": round(accuracy, 4)})
         elif url.path == "/predict":
