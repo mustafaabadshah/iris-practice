@@ -21,6 +21,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"status": "ok", "accuracy": round(accuracy, 4)})
         elif url.path == "/model":
             self.reply(200, {"name": "iris", "accuracy": round(accuracy, 4)})
+        elif url.path == "/version":
+            self.reply(200, {"version": 7})
         elif url.path == "/predict":
             try:
                 values = [float(x) for x in parse_qs(url.query)["features"][0].split(",")]

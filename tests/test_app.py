@@ -25,3 +25,9 @@ class TestApp(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertIn("accuracy", data)
             self.assertEqual(data["accuracy"], round(accuracy, 4))
+
+    def test_version_endpoint(self):
+        with urlopen("http://127.0.0.1:8081/version") as response:
+            data = json.loads(response.read().decode())
+            self.assertEqual(response.status, 200)
+            self.assertEqual(data["version"], 7)
