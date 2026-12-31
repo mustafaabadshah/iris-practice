@@ -50,7 +50,7 @@ class TestApp(unittest.TestCase):
         self.assertEqual(data["error"], "Not found")
         self.assertEqual(
             sorted(data["available"]),
-            sorted(["/", "/health", "/model", "/version", "/predict"]),
+            sorted(["/", "/health", "/model", "/version", "/predict", "/classes"]),
         )
 
     def test_predict_rejects_nan(self):
@@ -73,6 +73,12 @@ class TestApp(unittest.TestCase):
             self.assertGreaterEqual(probability, 0.0)
             self.assertLessEqual(probability, 1.0)
             self.assertEqual(probability, round(probability, 3))
+
+    def test_classes_lists_flower_names(self):
+        with urlopen("http://127.0.0.1:8081/classes") as response:
+            data = json.loads(response.read().decode())
+            self.assertEqual(response.status, 200)
+            self.assertEqual(data["classes"], ["setosa", "versicolor", "virginica"])
 
     def test_predict_logs_inputs_to_csv(self):
         temp_dir = tempfile.mkdtemp()

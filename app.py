@@ -8,7 +8,7 @@ from model import train
 
 model, names, accuracy = train()
 
-ROUTES = ("/", "/health", "/model", "/version", "/predict")
+ROUTES = ("/", "/health", "/model", "/version", "/predict", "/classes")
 
 INPUTS_PATH = "/data/inputs.csv"
 INPUT_COLUMNS = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
@@ -45,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"name": "iris", "accuracy": round(accuracy, 4)})
         elif url.path == "/version":
             self.reply(200, {"version": 7})
+        elif url.path == "/classes":
+            self.reply(200, {"classes": list(names)})
         elif url.path == "/predict":
             try:
                 values = [float(x) for x in parse_qs(url.query)["features"][0].split(",")]
