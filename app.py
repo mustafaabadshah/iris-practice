@@ -51,7 +51,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(400, {"error": "Give four numbers: /predict?features=5.1,3.5,1.4,0.2"})
                 return
             log_input(values)
-            self.reply(200, {"flower": str(names[model.predict([values])[0]])})
+            prediction = int(model.predict([values])[0])
+            probabilities = model.predict_proba([values])[0]
+            self.reply(200, {"flower": str(names[prediction]),
+                             "probability": round(float(probabilities[prediction]), 3)})
         else:
             self.reply(404, {"error": "Not found"})
 
