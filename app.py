@@ -7,6 +7,8 @@ from model import train
 
 model, names, accuracy = train()
 
+ROUTES = ("/", "/health", "/model", "/version", "/predict")
+
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, data):
@@ -33,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self.reply(200, {"flower": str(names[model.predict([values])[0]])})
         else:
-            self.reply(404, {"error": "Not found"})
+            self.reply(404, {"error": "Not found", "available": list(ROUTES)})
 
 
 if __name__ == "__main__":
