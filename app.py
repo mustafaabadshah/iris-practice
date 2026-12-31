@@ -7,6 +7,25 @@ from model import train
 
 model, names, accuracy = train()
 
+INPUTS_PATH = "/data/inputs.csv"
+INPUT_COLUMNS = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
+
+
+def log_input(values):
+    """Append the four input numbers to INPUTS_PATH. Never raises."""
+    try:
+        import os
+        directory = os.path.dirname(INPUTS_PATH)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+        write_header = not os.path.exists(INPUTS_PATH)
+        with open(INPUTS_PATH, "a", encoding="utf-8") as handle:
+            if write_header:
+                handle.write(",".join(INPUT_COLUMNS) + "\n")
+            handle.write(",".join(repr(v) for v in values) + "\n")
+    except OSError:
+        pass
+
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, data):
@@ -31,6 +50,7 @@ class Handler(BaseHTTPRequestHandler):
             except (KeyError, ValueError):
                 self.reply(400, {"error": "Give four numbers: /predict?features=5.1,3.5,1.4,0.2"})
                 return
+            log_input(values)
             self.reply(200, {"flower": str(names[model.predict([values])[0]])})
         else:
             self.reply(404, {"error": "Not found"})
