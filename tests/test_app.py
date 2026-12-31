@@ -2,7 +2,11 @@ import unittest
 import threading
 import time
 import json
+import os
+import shutil
+import tempfile
 from urllib.request import urlopen
+import app
 from app import Handler, HTTPServer, accuracy
 
 class TestApp(unittest.TestCase):
@@ -31,3 +35,18 @@ class TestApp(unittest.TestCase):
             data = json.loads(response.read().decode())
             self.assertEqual(response.status, 200)
             self.assertEqual(data["version"], 7)
+
+    def test_predict_logs_inputs_to_csv(self):
+        temp_dir = tempfile.mkdtemp()
+        original_path = app.INPUTS_PATH
+        app.INPUTS_PATH = os.path.join(temp_dir, "inputs.csv")
+        try:
+            with urlopen("http://127.0.0.1:8081/predict?features=5.1,3.5,1.4,0.2") as response:
+                self.assertEqual(response.status, 200)
+            with open(app.INPUTS_PATH, encoding="utf-8") as handle:
+                lines = handle.read().splitlines()
+            self.assertEqual(lines[0], "sepal_length,sepal_width,petal_length,petal_width")
+            self.assertEqual(lines[1], "5.1,3.5,1.4,0.2")
+        finally:
+            app.INPUTS_PATH = original_path
+            shutil.rmtree(temp_dir, ignore_errors=True)

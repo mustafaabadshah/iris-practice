@@ -8,3 +8,5 @@ python app.py
 ```
 
 Open http://127.0.0.1:8080/predict?features=5.1,3.5,1.4,0.2
+
+Each /predict call appends its four numbers to /data/inputs.csv with the columns sepal_length, sepal_width, petal_length, petal_width. The Dockerfile creates /data owned by the app user and keeps it with VOLUME /data so the container can write the file.
