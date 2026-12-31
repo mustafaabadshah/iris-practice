@@ -1,6 +1,7 @@
 """A tiny web service for the model."""
 import json
 import math
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -14,10 +15,14 @@ INPUTS_PATH = "/data/inputs.csv"
 INPUT_COLUMNS = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
 
 
+def get_port():
+    """Return the listening port from the PORT environment variable, or 8080."""
+    return int(os.environ.get("PORT", 8080))
+
+
 def log_input(values):
     """Append the four input numbers to INPUTS_PATH. Never raises."""
     try:
-        import os
         directory = os.path.dirname(INPUTS_PATH)
         if directory:
             os.makedirs(directory, exist_ok=True)
@@ -63,5 +68,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Listening on port 8080", flush=True)
-    HTTPServer(("", 8080), Handler).serve_forever()
+    port = get_port()
+    print(f"Listening on port {port}", flush=True)
+    HTTPServer(("", port), Handler).serve_forever()

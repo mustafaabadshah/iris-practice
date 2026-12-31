@@ -88,3 +88,22 @@ class TestApp(unittest.TestCase):
         finally:
             app.INPUTS_PATH = original_path
             shutil.rmtree(temp_dir, ignore_errors=True)
+
+    def test_port_defaults_to_8080(self):
+        original = os.environ.pop("PORT", None)
+        try:
+            self.assertEqual(app.get_port(), 8080)
+        finally:
+            if original is not None:
+                os.environ["PORT"] = original
+
+    def test_port_from_environment(self):
+        original = os.environ.get("PORT")
+        os.environ["PORT"] = "8090"
+        try:
+            self.assertEqual(app.get_port(), 8090)
+        finally:
+            if original is None:
+                del os.environ["PORT"]
+            else:
+                os.environ["PORT"] = original
