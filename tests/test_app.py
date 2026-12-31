@@ -31,3 +31,14 @@ class TestApp(unittest.TestCase):
             data = json.loads(response.read().decode())
             self.assertEqual(response.status, 200)
             self.assertEqual(data["version"], 7)
+
+    def test_predict_probability(self):
+        with urlopen("http://127.0.0.1:8081/predict?features=5.1,3.5,1.4,0.2") as response:
+            data = json.loads(response.read().decode())
+            self.assertEqual(response.status, 200)
+            self.assertIn("probability", data)
+            probability = data["probability"]
+            self.assertIsInstance(probability, float)
+            self.assertGreaterEqual(probability, 0.0)
+            self.assertLessEqual(probability, 1.0)
+            self.assertEqual(probability, round(probability, 3))
