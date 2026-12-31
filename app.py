@@ -8,6 +8,8 @@ from model import train
 
 model, names, accuracy = train()
 
+ROUTES = ("/", "/health", "/model", "/version", "/predict")
+
 INPUTS_PATH = "/data/inputs.csv"
 INPUT_COLUMNS = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
 
@@ -57,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, {"flower": str(names[prediction]),
                              "probability": round(float(probabilities[prediction]), 3)})
         else:
-            self.reply(404, {"error": "Not found"})
+            self.reply(404, {"error": "Not found", "available": list(ROUTES)})
 
 
 if __name__ == "__main__":
