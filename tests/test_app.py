@@ -2,6 +2,7 @@ import unittest
 import threading
 import time
 import json
+from urllib.error import HTTPError
 import os
 import shutil
 import tempfile
@@ -35,6 +36,16 @@ class TestApp(unittest.TestCase):
             data = json.loads(response.read().decode())
             self.assertEqual(response.status, 200)
             self.assertEqual(data["version"], 7)
+
+    def test_predict_rejects_nan(self):
+        with self.assertRaises(HTTPError) as ctx:
+            urlopen("http://127.0.0.1:8081/predict?features=nan,3.5,1.4,0.2")
+        self.assertEqual(ctx.exception.code, 400)
+
+    def test_predict_rejects_inf(self):
+        with self.assertRaises(HTTPError) as ctx:
+            urlopen("http://127.0.0.1:8081/predict?features=5.1,3.5,1.4,inf")
+        self.assertEqual(ctx.exception.code, 400)
 
     def test_predict_probability(self):
         with urlopen("http://127.0.0.1:8081/predict?features=5.1,3.5,1.4,0.2") as response:

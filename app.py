@@ -1,5 +1,6 @@
 """A tiny web service for the model."""
 import json
+import math
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -45,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/predict":
             try:
                 values = [float(x) for x in parse_qs(url.query)["features"][0].split(",")]
-                if len(values) != 4:
+                if len(values) != 4 or not all(math.isfinite(v) for v in values):
                     raise ValueError
             except (KeyError, ValueError):
                 self.reply(400, {"error": "Give four numbers: /predict?features=5.1,3.5,1.4,0.2"})
