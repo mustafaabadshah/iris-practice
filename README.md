@@ -17,6 +17,7 @@ Open http://127.0.0.1:8080/predict?features=5.1,3.5,1.4,0.2
 | `/health` | GET | `{"status": "ok", "accuracy": <accuracy>}` |
 | `/model` | GET | `{"name": "iris", "accuracy": <accuracy>}` |
 | `/version` | GET | `{"version": 7}` |
+| `/classes` | GET | `{"classes": ["setosa", "versicolor", "virginica"]}` |
 | `/predict?features=...` | GET | `{"flower": "<name>"}` or `{"error": "Give four numbers: /predict?features=5.1,3.5,1.4,0.2"}` |
 | anything else | GET | `{"error": "Not found"}` |
 
