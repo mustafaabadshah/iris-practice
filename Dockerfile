@@ -3,6 +3,8 @@ FROM python:3.11-slim
 WORKDIR /app
 
 RUN useradd --create-home appuser
+RUN mkdir -p /data && chown appuser:appuser /data
+VOLUME /data
 USER appuser
 
 COPY --chown=appuser:appuser requirements.txt .
