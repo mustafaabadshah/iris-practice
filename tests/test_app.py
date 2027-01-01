@@ -38,6 +38,12 @@ class TestApp(unittest.TestCase):
             self.assertEqual(response.status, 200)
             self.assertEqual(data["version"], 7)
 
+    def test_ping_endpoint(self):
+        with urlopen("http://127.0.0.1:8081/ping") as response:
+            data = json.loads(response.read().decode())
+            self.assertEqual(response.status, 200)
+            self.assertEqual(data, {"pong": True})
+
     def test_not_found_lists_available_pages(self):
         try:
             with urlopen("http://127.0.0.1:8081/nope") as response:
@@ -50,7 +56,7 @@ class TestApp(unittest.TestCase):
         self.assertEqual(data["error"], "Not found")
         self.assertEqual(
             sorted(data["available"]),
-            sorted(["/", "/health", "/model", "/version", "/predict"]),
+            sorted(["/", "/health", "/model", "/version", "/ping", "/predict"]),
         )
 
     def test_predict_rejects_nan(self):
